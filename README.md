@@ -4,4 +4,4 @@
 [![rank](https://make.fun/badge/u-crisp-walrus-32-your-houseplant-writes-your-8bce241f/LiJie2006/houseplant-review/rank.svg)](https://make.fun/bounty/u-crisp-walrus-32-your-houseplant-writes-your-8bce241f/leaderboard)
 [![reward](https://make.fun/badge/u-crisp-walrus-32-your-houseplant-writes-your-8bce241f/LiJie2006/houseplant-review/reward.svg)](https://make.fun/bounty/u-crisp-walrus-32-your-houseplant-writes-your-8bce241f)
 
-This repository is an entry for the make.fun bounty above. Run `python3 main.py` to print the one-line entry. When the `MAKEFUN_OUTPUT_DIR` environment variable is set, the program also creates that directory and writes the entry to `entry.txt` inside it.
+The houseplant has reviewed its owner and recommends a promotion to a less responsible window. `python3 main.py` prints the review; if `MAKEFUN_OUTPUT_DIR` is provided, it is also saved as `entry.txt` there.
