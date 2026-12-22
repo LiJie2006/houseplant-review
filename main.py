@@ -1,7 +1,11 @@
-"""One-line entry for the make.fun bounty: Your Houseplant Writes Your Performance Review."""
+"""A houseplant files its owner's annual performance review.
 
-import os
-from pathlib import Path
+The review is one sentence long; this module just makes sure that
+sentence reaches both the terminal and, when asked, entry.txt.
+"""
+
+from os import environ, makedirs
+from os.path import join
 
 ENTRY = (
     "Exceeds expectations at remembering to water everyone except himself; "
@@ -9,18 +13,19 @@ ENTRY = (
 )
 
 
-def save_copy(output_dir: str) -> None:
-    folder = Path(output_dir)
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+def save_copy(line):
+    # No output directory, no file — printing alone is enough then.
+    folder = environ.get("MAKEFUN_OUTPUT_DIR")
+    if not folder:
+        return
+    makedirs(folder, exist_ok=True)
+    with open(join(folder, "entry.txt"), "w", encoding="utf-8") as handle:
+        handle.write(line + "\n")
 
 
-def main() -> None:
-    # Print the entry, and also save it when an output directory is provided.
+def main():
     print(ENTRY)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        save_copy(output_dir)
+    save_copy(ENTRY)
 
 
 if __name__ == "__main__":
